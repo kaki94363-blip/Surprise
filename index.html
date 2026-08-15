@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Princess ❤️</title>
+    <!-- Loads styling and icons instantly without any setup -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        /* Tab Button Styling */
+        .tab-btn.active { 
+            background-color: #f43f5e; 
+            color: white; 
+            transform: scale(1.05); 
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); 
+        }
+        
+        /* Floating Hearts Animation */
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+        .bg-heart {
+            position: fixed;
+            color: #fda4af;
+            z-index: 0;
+            pointer-events: none;
+            animation: floatUp linear infinite;
+        }
+
+        /* Modal Animation */
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .modal-content { animation: popIn 0.3s ease-out; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-rose-100 via-pink-50 to-purple-100 min-h-screen relative text-slate-800 pb-12 overflow-x-hidden">
+
+    <!-- Background Floating Hearts will be generated here by JavaScript -->
+    <div id="hearts-container"></div>
+
+    <div class="relative z-10 max-w-2xl mx-auto px-4 pt-8">
+        
+        <!-- Header Section -->
+        <div class="bg-white/80 backdrop-blur-md rounded-3xl p-8 shadow-xl border border-rose-100 text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-rose-500 text-white rounded-full shadow-lg mb-4 animate-bounce">
+                <i class="fa-solid fa-heart text-2xl"></i>
+            </div>
+            
+            <!-- EDIT HER NAME HERE -->
+            <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 mb-2">
+                For <span class="text-rose-500">My Princess</span> 💖
+            </h1>
+            
+            <!-- EDIT YOUR NAME HERE -->
+            <p class="text-slate-600 font-medium">
+                A digital love vault crafted especially for you by <span class="font-bold text-rose-600">Your Boy</span>
+            </p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap justify-center gap-2 mb-8">
+            <button onclick="switchTab('letters')" id="btn-letters" class="tab-btn active flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold bg-white text-slate-600 shadow-sm transition-all">
+                <i class="fa-solid fa-envelope"></i> Letters
+            </button>
+            <button onclick="switchTab('reasons')" id="btn-reasons" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold bg-white text-slate-600 shadow-sm transition-all">
+                <i class="fa-solid fa-star"></i> Why I Love You
+            </button>
+            <button onclick="switchTab('coupons')" id="btn-coupons" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold bg-white text-slate-600 shadow-sm transition-all">
+                <i class="fa-solid fa-ticket"></i> Coupons
+            </button>
+        </div>
+
+        <!-- TAB 1: OPEN WHEN LETTERS -->
+        <div id="tab-letters" class="tab-content block space-y-4">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold text-slate-800">"Open When..." Envelopes</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                
+                <!-- Letter 1 -->
+                <div onclick="openLetter('Open when you miss me', 'I wish I could teleport to you right this second! Close your eyes and imagine me wrapping my arms around you tight. You are my favorite thought every single day.')" class="bg-white/90 rounded-2xl p-6 border border-rose-100 shadow hover:shadow-lg transition cursor-pointer">
+                    <i class="fa-solid fa-envelope text-rose-400 text-xl mb-3"></i>
+                    <h3 class="font-bold text-slate-800 mb-1">Open when you miss me</h3>
+                    <p class="text-xs text-rose-500 font-semibold mt-4">Tap to open <i class="fa-solid fa-chevron-right"></i></p>
+                </div>
+                
+                <!-- Letter 2 -->
+                <div onclick="openLetter('Open when you are stressed', 'Take a deep breath. Remember that you are incredibly strong, smart, and capable. Whatever is stressing you out right now is only temporary. I am always in your corner cheering you on! ❤️')" class="bg-white/90 rounded-2xl p-6 border border-rose-100 shadow hover:shadow-lg transition cursor-pointer">
+                    <i class="fa-solid fa-envelope text-rose-400 text-xl mb-3"></i>
+                    <h3 class="font-bold text-slate-800 mb-1">Open when you are stressed</h3>
+                    <p class="text-xs text-rose-500 font-semibold mt-4">Tap to open <i class="fa-solid fa-chevron-right"></i></p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TAB 2: REASONS WHY I LOVE YOU -->
+        <div id="tab-reasons" class="tab-content hidden">
+            <div class="bg-white/90 backdrop-blur rounded-3xl p-8 shadow-xl border border-rose-100 text-center">
+                <i class="fa-solid fa-sparkles text-rose-400 text-2xl mb-4 block"></i>
+                <h2 class="text-2xl font-bold text-slate-800 mb-6">Reasons Why I Love You</h2>
+                <div class="min-h-[120px] flex items-center justify-center p-6 bg-rose-50 rounded-2xl border border-rose-100 text-lg font-medium text-slate-700 italic mb-8" id="reason-text">
+                    "The cute sound of your laugh when something is genuinely funny."
+                </div>
+                <button onclick="nextReason()" class="px-6 py-3 rounded-full bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm shadow-md transition">
+                    Get Another Reason <i class="fa-solid fa-heart ml-1"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- TAB 3: LOVE COUPONS -->
+        <div id="tab-coupons" class="tab-content hidden space-y-4">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold text-slate-800">Redeemable Love Coupons</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                
+                <!-- Coupon 1 -->
+                <div id="coupon-1" class="p-6 bg-white/90 rounded-2xl border border-rose-200 shadow-lg transition-all duration-300">
+                    <h3 class="text-xl font-black text-slate-800 mb-1">Movie Night Choice</h3>
+                    <p class="text-xs text-slate-500 mb-4">You choose the movie, the snacks, and I won't complain!</p>
+                    <button onclick="redeemCoupon('coupon-1')" class="w-full py-2.5 bg-rose-500 text-white font-bold text-xs rounded-xl transition">Redeem Coupon</button>
+                </div>
+                
+                <!-- Coupon 2 -->
+                <div id="coupon-2" class="p-6 bg-white/90 rounded-2xl border border-rose-200 shadow-lg transition-all duration-300">
+                    <h3 class="text-xl font-black text-slate-800 mb-1">Back Massage</h3>
+                    <p class="text-xs text-slate-500 mb-4">Good for one unlimited back massage with extra pressure.</p>
+                    <button onclick="redeemCoupon('coupon-2')" class="w-full py-2.5 bg-rose-500 text-white font-bold text-xs rounded-xl transition">Redeem Coupon</button>
+                </div>
+                
+                <!-- Coupon 3 -->
+                <div id="coupon-3" class="p-6 bg-white/90 rounded-2xl border border-rose-200 shadow-lg transition-all duration-300">
+                    <h3 class="text-xl font-black text-slate-800 mb-1">Win Any Argument</h3>
+                    <p class="text-xs text-slate-500 mb-4">Hand this to me anytime and I instantly agree with you!</p>
+                    <button onclick="redeemCoupon('coupon-3')" class="w-full py-2.5 bg-rose-500 text-white font-bold text-xs rounded-xl transition">Redeem Coupon</button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Letter Popup (Hidden by default) -->
+    <div id="letter-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-gradient-to-b from-amber-50 to-orange-50 max-w-md w-full rounded-3xl p-8 shadow-2xl border-2 border-amber-200 relative modal-content">
+            <button onclick="closeLetter()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-amber-200 text-amber-800 font-bold">✕</button>
+            <h3 id="modal-title" class="text-2xl font-black text-amber-900 mb-4 mt-2">Title</h3>
+            <div id="modal-content" class="p-4 bg-white/70 rounded-2xl border border-amber-200/60 text-amber-950 leading-relaxed font-serif text-base mb-6">
+                Content
+            </div>
+            <div class="text-right text-amber-800 font-bold italic">
+                Forever yours, <br />
+                <span class="text-rose-600">❤️</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // 1. Generate Floating Hearts
+        const container = document.getElementById('hearts-container');
+        for (let i = 0; i < 20; i++) {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.className = 'bg-heart';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.bottom = '-20px';
+            heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            heart.style.animationDelay = (Math.random() * 5) + 's';
+            container.appendChild(heart);
+        }
+
+        // 2. Tab Switching Logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('active', 'bg-rose-500', 'text-white');
+                el.classList.add('bg-white', 'text-slate-600');
+            });
+            
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('bg-white', 'text-slate-600');
+            activeBtn.classList.add('active', 'bg-rose-500', 'text-white');
+        }
+
+        // 3. Open/Close Letter Popups
+        function openLetter(title, content) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-content').innerText = content;
+            const modal = document.getElementById('letter-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLetter() {
+            const modal = document.getElementById('letter-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 4. Reasons Why I Love You Generator
+        const reasons = [
+            "The cute sound of your laugh when something is genuinely funny.",
+            "How your eyes sparkle when you get excited about your favorite food.",
+            "How comfortable and safe I feel whenever I am with you.",
+            "Your beautiful smile that brightens up my whole week.",
+            "The way you care so deeply about the people you love.",
+            "Simply because you are YOU, and nobody else compares."
+        ];
+        let currentReason = 0;
+        function nextReason() {
+            currentReason = (currentReason + 1) % reasons.length;
+            document.getElementById('reason-text').innerText = '"' + reasons[currentReason] + '"';
+        }
+
+        // 5. Redeem Coupon Logic
+        function redeemCoupon(id) {
+            const card = document.getElementById(id);
+            card.classList.remove('bg-white/90', 'border-rose-200', 'shadow-lg');
+            card.classList.add('bg-slate-100', 'border-slate-200', 'opacity-75');
+            const btn = card.querySelector('button');
+            btn.innerText = "Redeemed ❤️";
+            btn.classList.remove('bg-rose-500');
+            btn.classList.add('bg-slate-400');
+            btn.disabled = true;
+        }
+    </script>
+</body>
+</html>
